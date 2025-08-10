@@ -13,12 +13,10 @@ module.exports = {
     },
   },
   networks: {
-    etherlinkTestnet: {
-      url:
-        process.env.ETHERLINK_TESTNET_RPC_URL ||
-        "https://rpc.ankr.com/etherlink_testnet",
+    citreaTestnet: {
+      url: process.env.CITREA_TESTNET_RPC_URL || "https://rpc.testnet.citrea.xyz",
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
-      chainId: 128123,
+      chainId: 5115,
       timeout: 60000, // 60 seconds timeout
     },
     baseSepolia: {
@@ -32,16 +30,16 @@ module.exports = {
   },
   etherscan: {
     apiKey: {
-      etherlinkTestnet: process.env.ETHERLINK_API_KEY || "",
+      citreaTestnet: process.env.CITREA_API_KEY || "",
       baseSepolia: process.env.BASESCAN_API_KEY || "",
     },
     customChains: [
       {
-        network: "etherlinkTestnet",
-        chainId: 128123,
+        network: "citreaTestnet",
+        chainId: 5115,
         urls: {
-          apiURL: "https://testnet-explorer.etherlink.com/api",
-          browserURL: "https://testnet-explorer.etherlink.com",
+          apiURL: "https://explorer.testnet.citrea.xyz/api",
+          browserURL: "https://explorer.testnet.citrea.xyz",
         },
       },
       {

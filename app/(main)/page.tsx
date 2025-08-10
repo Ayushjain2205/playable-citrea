@@ -18,7 +18,28 @@ import { XCircleIcon } from "@heroicons/react/20/solid";
 import { MODELS, SUGGESTED_PROMPTS } from "@/lib/constants";
 import { ConnectButton } from "thirdweb/react";
 import { client } from "@/lib/client";
-import { etherlinkTestnet } from "thirdweb/chains";
+// Custom Citrea chain definition since it's not in thirdweb/chains
+const citreaTestnet = {
+  id: 5115,
+  name: "Citrea Testnet",
+  nativeCurrency: {
+    name: "Citrea",
+    symbol: "CTR",
+    decimals: 18,
+  },
+  rpc: "https://rpc.testnet.citrea.xyz",
+  rpcUrls: {
+    default: { http: ["https://rpc.testnet.citrea.xyz"] },
+    public: { http: ["https://rpc.testnet.citrea.xyz"] },
+  },
+  blockExplorers: [
+    {
+      name: "Citrea Explorer",
+      url: "https://explorer.testnet.citrea.xyz",
+    },
+  ],
+  testnet: true as const,
+};
 
 // Add type for Chat
 interface Chat {
@@ -281,7 +302,7 @@ export default function Home() {
             </span>
           </div>
           <div>
-            <ConnectButton client={client} chain={etherlinkTestnet} />
+            <ConnectButton client={client} chain={citreaTestnet} />
           </div>
         </div>
       </header>

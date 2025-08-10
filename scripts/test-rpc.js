@@ -1,10 +1,8 @@
 const { ethers } = require("hardhat");
 
 const RPC_ENDPOINTS = [
-  "https://rpc.ankr.com/etherlink_testnet",
-  "https://node.ghostnet.etherlink.com",
-  "https://node.ghostnet.tezos.marigold.dev",
-  "https://ghostnet.tezos.marigold.dev",
+  "https://rpc.testnet.citrea.xyz",
+  "https://citrea-testnet-rpc.publicnode.com",
 ];
 
 async function testRpcEndpoint(url) {
@@ -29,7 +27,7 @@ async function testRpcEndpoint(url) {
 }
 
 async function main() {
-  console.log("🚀 Testing Etherlink RPC endpoints...\n");
+  console.log("🚀 Testing Citrea RPC endpoints...\n");
 
   const results = [];
 
@@ -59,7 +57,7 @@ async function main() {
     console.log(workingEndpoints[0].url);
 
     console.log("\n📝 Update your .env file with:");
-    console.log(`ETHERLINK_TESTNET_RPC_URL=${workingEndpoints[0].url}`);
+    console.log(`CITREA_TESTNET_RPC_URL=${workingEndpoints[0].url}`);
   } else {
     console.log("❌ No working endpoints found!");
     console.log("\n🔧 Troubleshooting:");

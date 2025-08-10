@@ -539,7 +539,7 @@ export default function CodeViewer({
                   >
                     <div>
                       <a
-                        href={`https://testnet.explorer.etherlink.com/tx/${result.hash}`}
+                        href={`https://explorer.testnet.citrea.xyz/tx/${result.hash}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-blue-600 underline"
@@ -549,7 +549,7 @@ export default function CodeViewer({
                     </div>
                     <div>
                       <a
-                        href={`https://testnet.explorer.etherlink.com/address/${result.address}`}
+                        href={`https://explorer.testnet.citrea.xyz/address/${result.address}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-blue-600 underline"

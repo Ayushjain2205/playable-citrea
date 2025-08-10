@@ -6,23 +6,23 @@ import { createPublicClient, http, createWalletClient, custom } from "viem";
 import { parseEther, formatEther } from "viem";
 import GameTokenCreator from "@/components/GameTokenCreator";
 
-// Define Etherlink testnet chain
-const etherlinkTestnet = {
-  id: 128123,
-  name: "Etherlink Testnet",
+// Define Citrea testnet chain
+const citreaTestnet = {
+  id: 5115,
+  name: "Citrea Testnet",
   nativeCurrency: {
-    name: "Etherlink",
-    symbol: "XTZ",
+    name: "Citrea",
+    symbol: "CTR",
     decimals: 18,
   },
   rpcUrls: {
-    default: { http: ["https://rpc.ankr.com/etherlink_testnet"] },
-    public: { http: ["https://rpc.ankr.com/etherlink_testnet"] },
+    default: { http: ["https://rpc.testnet.citrea.xyz"] },
+    public: { http: ["https://rpc.testnet.citrea.xyz"] },
   },
   blockExplorers: {
     default: {
-      name: "Etherlink Explorer",
-      url: "https://testnet-explorer.etherlink.com",
+      name: "Citrea Explorer",
+      url: "https://explorer.testnet.citrea.xyz",
     },
   },
   testnet: true,
@@ -51,7 +51,7 @@ export default function TestTokenFactoryPage() {
               </div>
               <div className="rounded-lg bg-white/5 p-4">
                 <p className="text-sm text-gray-300">Network</p>
-                <p className="font-mono text-lg">Etherlink Testnet</p>
+                <p className="font-mono text-lg">Citrea Testnet</p>
               </div>
             </div>
           </div>
@@ -62,7 +62,7 @@ export default function TestTokenFactoryPage() {
                 Please connect your wallet to continue
               </p>
               <p className="text-sm text-gray-300">
-                You need to connect a wallet that supports Etherlink testnet
+                You need to connect a wallet that supports Citrea testnet
               </p>
             </div>
           ) : (

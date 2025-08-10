@@ -7,23 +7,23 @@ import {
 } from "viem";
 import { baseSepolia } from "viem/chains";
 
-// Define Etherlink testnet chain
-const etherlinkTestnet = {
-  id: 128123,
-  name: "Etherlink Testnet",
+// Define Citrea testnet chain
+const citreaTestnet = {
+  id: 5115,
+  name: "Citrea Testnet",
   nativeCurrency: {
-    name: "Etherlink",
-    symbol: "XTZ",
+    name: "Citrea",
+    symbol: "CTR",
     decimals: 18,
   },
   rpcUrls: {
-    default: { http: ["https://rpc.ankr.com/etherlink_testnet"] },
-    public: { http: ["https://rpc.ankr.com/etherlink_testnet"] },
+    default: { http: ["https://rpc.testnet.citrea.xyz"] },
+    public: { http: ["https://rpc.testnet.citrea.xyz"] },
   },
   blockExplorers: {
     default: {
-      name: "Etherlink Explorer",
-      url: "https://testnet-explorer.etherlink.com",
+      name: "Citrea Explorer",
+      url: "https://explorer.testnet.citrea.xyz",
     },
   },
   testnet: true,
@@ -417,8 +417,8 @@ export const GAME_TOKEN_ABI = [
 
 // Contract addresses (update these after deployment)
 export const CONTRACT_ADDRESSES = {
-  GAME_TOKEN_FACTORY: "0x53255c688F36a49599378F7A39237f54Ab6bb8A8", // Deployed on Etherlink testnet
-  GAME_TOKEN_TEMPLATE: "0x3bcA759bd3F7972Dca4120Ed262E44c59a111C96", // Deployed on Etherlink testnet
+  GAME_TOKEN_FACTORY: "0xbba27ecb7Cd7936639381893a515f91E66Ae630f", // Deployed on Citrea testnet
+  GAME_TOKEN_TEMPLATE: "0xA932D71F4f79Cb04AC6569cEbd89fCe752ba9C65", // Deployed on Citrea testnet
 } as const;
 
 // Types
@@ -464,9 +464,9 @@ export interface BurnTokenParams {
 
 // Utility functions
 export function createContractClients(
-  network: "etherlink" | "baseSepolia" = "etherlink",
+  network: "citrea" | "baseSepolia" = "citrea",
 ) {
-  const chain = network === "etherlink" ? etherlinkTestnet : baseSepolia;
+  const chain = network === "citrea" ? citreaTestnet : baseSepolia;
 
   const publicClient = createPublicClient({
     chain,
@@ -481,9 +481,9 @@ export function createContractClients(
 
 export function createWalletContractClient(
   walletClient: any,
-  network: "etherlink" | "baseSepolia" = "etherlink",
+  network: "citrea" | "baseSepolia" = "citrea",
 ) {
-  const chain = network === "etherlink" ? etherlinkTestnet : baseSepolia;
+  const chain = network === "citrea" ? citreaTestnet : baseSepolia;
 
   return createWalletClient({
     chain,
@@ -495,7 +495,7 @@ export function createWalletContractClient(
 export async function createGameToken(
   walletClient: any,
   params: CreateGameTokenParams,
-  network: "etherlink" | "baseSepolia" = "etherlink",
+  network: "citrea" | "baseSepolia" = "citrea",
 ): Promise<{ gameId: number; tokenAddress: Address }> {
   const { publicClient } = createContractClients(network);
   const walletContractClient = createWalletContractClient(
@@ -544,7 +544,7 @@ export async function createGameToken(
 
 export async function getGameInfo(
   gameId: number,
-  network: "etherlink" | "baseSepolia" = "etherlink",
+  network: "citrea" | "baseSepolia" = "citrea",
 ): Promise<GameInfo> {
   const { publicClient } = createContractClients(network);
 
@@ -570,7 +570,7 @@ export async function getGameInfo(
 
 export async function getGameMetadata(
   tokenAddress: Address,
-  network: "etherlink" | "baseSepolia" = "etherlink",
+  network: "citrea" | "baseSepolia" = "citrea",
 ): Promise<GameMetadata> {
   const { publicClient } = createContractClients(network);
 
@@ -594,7 +594,7 @@ export async function mintTokens(
   walletClient: any,
   tokenAddress: Address,
   params: MintTokenParams,
-  network: "etherlink" | "baseSepolia" = "etherlink",
+  network: "citrea" | "baseSepolia" = "citrea",
 ): Promise<void> {
   const { publicClient } = createContractClients(network);
   const walletContractClient = createWalletContractClient(
@@ -621,7 +621,7 @@ export async function burnTokens(
   walletClient: any,
   tokenAddress: Address,
   params: BurnTokenParams,
-  network: "etherlink" | "baseSepolia" = "etherlink",
+  network: "citrea" | "baseSepolia" = "citrea",
 ): Promise<void> {
   const { publicClient } = createContractClients(network);
   const walletContractClient = createWalletContractClient(

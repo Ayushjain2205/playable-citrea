@@ -21,23 +21,23 @@ import {
 } from "@rainbow-me/rainbowkit";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-// Etherlink testnet config for RainbowKit
-const etherlinkTestnet = {
-  id: 128123,
-  name: "Etherlink Testnet",
+// Citrea testnet config for RainbowKit
+const citreaTestnet = {
+  id: 5115,
+  name: "Citrea Testnet",
   nativeCurrency: {
-    name: "Etherlink",
-    symbol: "XTZ",
+    name: "Citrea",
+    symbol: "CTR",
     decimals: 18,
   },
   rpcUrls: {
-    default: { http: ["https://rpc.ankr.com/etherlink_testnet"] },
-    public: { http: ["https://rpc.ankr.com/etherlink_testnet"] },
+    default: { http: ["https://rpc.testnet.citrea.xyz"] },
+    public: { http: ["https://rpc.testnet.citrea.xyz"] },
   },
   blockExplorers: {
     default: {
-      name: "Etherlink Explorer",
-      url: "https://testnet-explorer.etherlink.com",
+      name: "Citrea Explorer",
+      url: "https://explorer.testnet.citrea.xyz",
     },
   },
   testnet: true,
@@ -45,10 +45,10 @@ const etherlinkTestnet = {
 
 const config = getDefaultConfig({
   appName: "ZappForge",
-  projectId: "zappforge-etherlink-testnet",
-  chains: [etherlinkTestnet],
+  projectId: "zappforge-citrea-testnet",
+  chains: [citreaTestnet],
   transports: {
-    [etherlinkTestnet.id]: http("https://rpc.ankr.com/etherlink_testnet"),
+    [citreaTestnet.id]: http("https://rpc.testnet.citrea.xyz"),
   },
 });
 
